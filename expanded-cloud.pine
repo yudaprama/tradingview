@@ -203,6 +203,18 @@ if barstate.isconfirmed
 if barstate.islast and showStatisticsInput
     statsDashboard()
 
+// Alert conditions for Trend Dot appearance
+bool trendChanged = trend != trend[1]
+bool bullishTrendDot = trend > trend[1]
+bool bearishTrendDot = trend < trend[1]
+
+// Trigger alerts once per bar when trend dot appears
+if trendChanged and barstate.isconfirmed
+    string alertMessage = bullishTrendDot ? 
+         'Bullish Trend Dot appeared at ' + str.tostring(lower, format.mintick) : 
+         'Bearish Trend Dot appeared at ' + str.tostring(upper, format.mintick)
+    alert(alertMessage, alert.freq_once_per_bar)
+
 plot_max1 = plot(upper, display = display.none, editable = false)
 plot_min1 = plot(lower, display = display.none, editable = false)
 plot_max2 = plot(max, 'Upper Expansion', color = RED, display = display.none)
